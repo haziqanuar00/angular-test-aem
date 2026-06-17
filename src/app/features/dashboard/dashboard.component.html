@@ -1,76 +1,78 @@
 <div class="dashboard">
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark">AEM</span>
-      <span class="brand-text">Enersol</span>
-    </div>
-    <div class="topbar-right">
-      <span class="user-pill">user@aemenersol.com</span>
-      <button class="btn-logout" (click)="logout()">Logout</button>
-    </div>
+    <span class="topbar-title">Dashboard</span>
+    <button class="btn-logout" (click)="logout()">
+      <span class="logout-icon" aria-hidden="true">&#x21AA;</span>
+      Sign Out
+    </button>
   </header>
 
   <main class="content">
-    <h1 class="page-title">Dashboard</h1>
-    <p class="page-subtitle">Overview of charts and registered users.</p>
-
     <div class="loading" *ngIf="loading">Loading dashboard…</div>
 
     <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
 
-    <div class="grid" *ngIf="!loading && !errorMessage">
-      <section class="card chart-card">
-        <h2 class="card-title">Distribution</h2>
-        <ngx-charts-pie-chart
-          [results]="donutData"
-          [scheme]="colorScheme"
-          [doughnut]="true"
-          [labels]="true"
-          [legend]="true"
-          [legendPosition]="legendBelow"
-          [arcWidth]="0.4"
-          [view]="[420, 320]"
-        >
-        </ngx-charts-pie-chart>
-      </section>
+    <ng-container *ngIf="!loading && !errorMessage">
+      <h2 class="section-title">Overview</h2>
 
-      <section class="card chart-card">
-        <h2 class="card-title">Performance</h2>
-        <ngx-charts-bar-vertical
-          [results]="barData"
-          [scheme]="colorScheme"
-          [xAxis]="true"
-          [yAxis]="true"
-          [showXAxisLabel]="false"
-          [showYAxisLabel]="false"
-          [roundEdges]="true"
-          [view]="[460, 320]"
-        >
-        </ngx-charts-bar-vertical>
-      </section>
+      <div class="cards-grid">
+        <section class="card">
+          <div class="card-header">Card Title</div>
+          <div class="card-body">
+            <ngx-charts-pie-chart
+              [results]="donutData"
+              [scheme]="colorScheme"
+              [doughnut]="true"
+              [labels]="false"
+              [legend]="false"
+              [arcWidth]="0.35"
+              [view]="[340, 260]"
+            >
+            </ngx-charts-pie-chart>
+          </div>
+        </section>
 
-      <section class="card table-card">
-        <h2 class="card-title">Users</h2>
-        <table class="users-table">
-          <thead>
-            <tr>
-              <th>First Name</th>
-              <th>Last Name</th>
-              <th>Username</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let u of tableUsers">
-              <td>{{ u.firstName }}</td>
-              <td>{{ u.lastName }}</td>
-              <td>{{ u.username }}</td>
-            </tr>
-            <tr *ngIf="tableUsers.length === 0">
-              <td colspan="3" class="empty">No users found.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </div>
+        <section class="card">
+          <div class="card-header">Card Title</div>
+          <div class="card-body">
+            <ngx-charts-bar-vertical
+              [results]="barData"
+              [scheme]="colorScheme"
+              [xAxis]="false"
+              [yAxis]="false"
+              [showXAxisLabel]="false"
+              [showYAxisLabel]="false"
+              [roundEdges]="false"
+              [view]="[340, 260]"
+            >
+            </ngx-charts-bar-vertical>
+          </div>
+        </section>
+      </div>
+
+      <h2 class="section-title">User List</h2>
+
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th class="col-index">#</th>
+            <th class="col-name">First Name</th>
+            <th class="col-name">Last Name</th>
+            <th>User Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of tableUsers; let i = index">
+            <td class="col-index">{{ i + 1 }}</td>
+            <td>{{ u.firstName }}</td>
+            <td>{{ u.lastName }}</td>
+            <td>{{ u.username }}</td>
+          </tr>
+          <tr *ngIf="tableUsers.length === 0">
+            <td colspan="4" class="empty">No users found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-container>
   </main>
 </div>

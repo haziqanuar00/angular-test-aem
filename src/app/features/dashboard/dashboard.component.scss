@@ -4,154 +4,141 @@
 
 .dashboard {
   min-height: 100vh;
-  background: #f1f5f9;
+  background: #ffffff;
 }
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.75rem;
-  background: #0b3d59;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 0.85rem 1.5rem;
+  background: #2f2f2f;
+  color: #ffffff;
 
-  .brand {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-
-    .brand-mark {
-      font-weight: 800;
-      font-size: 1.3rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-text {
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: #84c5e8;
-    }
-  }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .user-pill {
-    font-size: 0.85rem;
-    color: #cbe4f5;
+  .topbar-title {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #e0e0e0;
   }
 
   .btn-logout {
-    padding: 0.45rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    border: none;
     background: transparent;
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: #e0e0e0;
+    font-size: 0.9rem;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: color 0.15s;
+
+    .logout-icon {
+      font-size: 1rem;
+    }
 
     &:hover {
-      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
   }
 }
 
 .content {
-  padding: 1.75rem;
-  max-width: 1200px;
+  padding: 1.75rem 2.25rem;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-.page-title {
-  margin: 0 0 0.25rem;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #0b3d59;
-}
-
-.page-subtitle {
-  margin: 0 0 1.5rem;
-  color: #64748b;
-  font-size: 0.92rem;
+.section-title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #555555;
 }
 
 .loading,
 .error {
   padding: 1.25rem;
-  border-radius: 10px;
-  background: #fff;
-  color: #475569;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #555555;
 }
 
 .error {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
+  background: #f2dede;
+  border: 1px solid #ebccd1;
+  color: #a94442;
 }
 
-.grid {
+.cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  gap: 1.75rem;
+  margin-bottom: 2.25rem;
 }
 
 .card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.25rem 1.5rem;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-}
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
 
-.card-title {
-  margin: 0 0 1rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #1e293b;
-}
+  .card-header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #dddddd;
+    font-size: 0.95rem;
+    color: #555555;
+  }
 
-.table-card {
-  grid-column: 1 / -1;
+  .card-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 1rem;
+  }
 }
 
 .users-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  border: 1px solid #dddddd;
+
+  th,
+  td {
+    padding: 0.85rem 1rem;
+    border: 1px solid #dddddd;
+    text-align: left;
+    color: #555555;
+  }
 
   thead th {
-    text-align: left;
-    padding: 0.75rem 1rem;
-    background: #f8fafc;
-    color: #475569;
-    font-weight: 600;
-    border-bottom: 2px solid #e2e8f0;
+    font-weight: 400;
+    color: #666666;
+    background: #f5f5f5;
   }
 
-  tbody td {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid #eef2f7;
-    color: #334155;
+  .col-index {
+    width: 60px;
+    text-align: center;
   }
 
-  tbody tr:hover {
-    background: #f8fafc;
+  .col-name {
+    width: 130px;
+  }
+
+  tbody td.col-index {
+    text-align: center;
   }
 
   .empty {
     text-align: center;
-    color: #94a3b8;
+    color: #999999;
     padding: 1.5rem;
   }
 }
 
 @media (max-width: 768px) {
-  .grid {
+  .cards-grid {
     grid-template-columns: 1fr;
   }
 }

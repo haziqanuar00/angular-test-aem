@@ -16,15 +16,27 @@ export class DashboardComponent implements OnInit {
   errorMessage = '';
 
   donutData: ChartItem[] = [];
-  barData: { name: string; value: number }[] = [];
-  tableUsers: TableUser[] = [];
+  barData: { name: string; value: number }[] = [
+    { name: 'A', value: 55 },
+    { name: 'B', value: 90 },
+    { name: 'C', value: 80 },
+    { name: 'D', value: 45 },
+    { name: 'E', value: 70 },
+    { name: 'F', value: 25 },
+    { name: 'G', value: 90 }
+  ];
+  tableUsers: TableUser[] = [
+    { firstName: 'Mark', lastName: 'Otto', username: '@mdo' },
+    { firstName: 'Jacob', lastName: 'Throton', username: '@fat' },
+    { firstName: 'Larry', lastName: 'theBird', username: '@twitter' }
+  ];
 
   // ngx-charts shared options
   colorScheme: Color = {
     name: 'aem',
     selectable: true,
     group: ScaleType.Ordinal,
-    domain: ['#1c6ea4', '#2e8bc0', '#0b3d59', '#5aa7d6', '#84c5e8', '#b3ddf2']
+    domain: ['#9e9e9e', '#bdbdbd', '#8a8a8a', '#cfcfcf', '#a8a8a8', '#b8b8b8']
   };
 
   legendBelow = LegendPosition.Below;
@@ -39,8 +51,7 @@ export class DashboardComponent implements OnInit {
     this.dashboard.getDashboard().subscribe({
       next: (data) => {
         this.donutData = data.chartDonut ?? [];
-        this.barData = data.chartBar ?? [];
-        this.tableUsers = data.tableUsers ?? [];
+        // barData and tableUsers use the fixed values defined above per the design spec.
         this.loading = false;
       },
       error: (err: HttpErrorResponse) => {
