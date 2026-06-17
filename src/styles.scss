@@ -1,0 +1,16 @@
+/* Global styles */
+@import 'bootstrap/scss/bootstrap-reboot';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1f2937;
+}

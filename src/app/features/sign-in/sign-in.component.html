@@ -1,0 +1,67 @@
+<div class="signin-wrapper">
+  <div class="signin-card">
+    <div class="brand">
+      <span class="brand-mark">AEM</span>
+      <span class="brand-text">Enersol</span>
+    </div>
+
+    <h1 class="title">Sign in</h1>
+    <p class="subtitle">Enter your credentials to access the dashboard.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-group">
+        <label for="username">Email</label>
+        <input
+          id="username"
+          type="email"
+          formControlName="username"
+          autocomplete="username"
+          placeholder="user@aemenersol.com"
+          [class.is-invalid]="username.invalid && username.touched"
+        />
+        <div class="field-error" *ngIf="username.touched && username.invalid">
+          <span *ngIf="username.errors?.['required']">Email is required.</span>
+          <span *ngIf="username.errors?.['email']">Enter a valid email address.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            [class.is-invalid]="password.invalid && password.touched"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        <div class="field-error" *ngIf="password.touched && password.invalid">
+          <span *ngIf="password.errors?.['required']">Password is required.</span>
+          <span *ngIf="password.errors?.['minlength']">
+            Password must be at least 6 characters.
+          </span>
+        </div>
+      </div>
+
+      <div class="form-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="form.invalid || submitting"
+      >
+        {{ submitting ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+  </div>
+</div>

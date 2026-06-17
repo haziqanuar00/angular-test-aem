@@ -1,0 +1,76 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">AEM</span>
+      <span class="brand-text">Enersol</span>
+    </div>
+    <div class="topbar-right">
+      <span class="user-pill">user@aemenersol.com</span>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Overview of charts and registered users.</p>
+
+    <div class="loading" *ngIf="loading">Loading dashboard…</div>
+
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="grid" *ngIf="!loading && !errorMessage">
+      <section class="card chart-card">
+        <h2 class="card-title">Distribution</h2>
+        <ngx-charts-pie-chart
+          [results]="donutData"
+          [scheme]="colorScheme"
+          [doughnut]="true"
+          [labels]="true"
+          [legend]="true"
+          [legendPosition]="legendBelow"
+          [arcWidth]="0.4"
+          [view]="[420, 320]"
+        >
+        </ngx-charts-pie-chart>
+      </section>
+
+      <section class="card chart-card">
+        <h2 class="card-title">Performance</h2>
+        <ngx-charts-bar-vertical
+          [results]="barData"
+          [scheme]="colorScheme"
+          [xAxis]="true"
+          [yAxis]="true"
+          [showXAxisLabel]="false"
+          [showYAxisLabel]="false"
+          [roundEdges]="true"
+          [view]="[460, 320]"
+        >
+        </ngx-charts-bar-vertical>
+      </section>
+
+      <section class="card table-card">
+        <h2 class="card-title">Users</h2>
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Username</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let u of tableUsers">
+              <td>{{ u.firstName }}</td>
+              <td>{{ u.lastName }}</td>
+              <td>{{ u.username }}</td>
+            </tr>
+            <tr *ngIf="tableUsers.length === 0">
+              <td colspan="3" class="empty">No users found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
