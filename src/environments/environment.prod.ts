@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'http://test-demo.aemenersol.com/api'
+  apiBaseUrl: 'https://test-demo.aemenersol.com/api'
 };

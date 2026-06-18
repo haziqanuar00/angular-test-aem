@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth.service';
 import { DashboardService } from '../../core/services/dashboard.service';
 import { Color, LegendPosition, ScaleType } from '@swimlane/ngx-charts';
@@ -16,20 +15,8 @@ export class DashboardComponent implements OnInit {
   errorMessage = '';
 
   donutData: ChartItem[] = [];
-  barData: { name: string; value: number }[] = [
-    { name: 'A', value: 55 },
-    { name: 'B', value: 90 },
-    { name: 'C', value: 80 },
-    { name: 'D', value: 45 },
-    { name: 'E', value: 70 },
-    { name: 'F', value: 25 },
-    { name: 'G', value: 90 }
-  ];
-  tableUsers: TableUser[] = [
-    { firstName: 'Mark', lastName: 'Otto', username: '@mdo' },
-    { firstName: 'Jacob', lastName: 'Throton', username: '@fat' },
-    { firstName: 'Larry', lastName: 'theBird', username: '@twitter' }
-  ];
+  barData: ChartItem[] = [];
+  tableUsers: TableUser[] = [];
 
   // ngx-charts shared options
   colorScheme: Color = {
@@ -51,23 +38,19 @@ export class DashboardComponent implements OnInit {
     this.dashboard.getDashboard().subscribe({
       next: (data) => {
         this.donutData = data.chartDonut ?? [];
-        // barData and tableUsers use the fixed values defined above per the design spec.
+        this.barData = data.chartBar ?? [];
+        this.tableUsers = data.tableUsers ?? [];
         this.loading = false;
       },
-      error: (err: HttpErrorResponse) => {
+      error: () => {
+        // 401s are handled globally by AuthInterceptor (logout + redirect).
         this.loading = false;
-        if (err.status === 401) {
-          // Token rejected/expired — force re-authentication.
-          this.logout();
-          return;
-        }
         this.errorMessage = 'Failed to load dashboard data. Please try again.';
       }
     });
   }
 
   logout(): void {
-    this.auth.logout();
-    this.router.navigate(['/login']);
+    this.auth.logout().subscribe(() => this.router.navigate(['/login']));
   }
 }

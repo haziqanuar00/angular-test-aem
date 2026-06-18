@@ -13,7 +13,6 @@ export class SignInComponent {
   form: FormGroup;
   submitting = false;
   errorMessage = '';
-  showPassword = false;
 
   constructor(
     private fb: FormBuilder,
@@ -32,10 +31,6 @@ export class SignInComponent {
 
   get password() {
     return this.form.get('password')!;
-  }
-
-  togglePassword(): void {
-    this.showPassword = !this.showPassword;
   }
 
   submit(): void {
